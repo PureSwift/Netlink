@@ -3,7 +3,7 @@ import Glibc
 #elseif canImport(Darwin)
 import Darwin
 #endif
-#if canImport(System)
+#if canImport(System) && !canImport(Darwin)
 import System
 #else
 import SystemPackage
