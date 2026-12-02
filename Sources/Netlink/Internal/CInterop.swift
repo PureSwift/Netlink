@@ -11,11 +11,6 @@ import System
 import SystemPackage
 #endif
 import Socket
-#if canImport(System)
-// Socket's CInterop extensions are defined on the package type.
-import SystemPackage
-public typealias CInterop = SystemPackage.CInterop
-#endif
 @_implementationOnly import CNetlink
 #if canImport(Glibc)
 import Glibc
