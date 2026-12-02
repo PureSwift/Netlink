@@ -47,7 +47,7 @@ public final class NetlinkSocket {
             processID: .current,
             group: group
         )
-        try fileDescriptor.closeIfThrows { () throws(SystemPackage.Errno) in
+        try fileDescriptor.closeIfThrows { () throws(Errno) in
             try fileDescriptor.bind(address)
         }
         // initialize socket
