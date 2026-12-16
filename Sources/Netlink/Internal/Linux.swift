@@ -19,8 +19,11 @@ import Socket
 @_implementationOnly import CNetlink
 
 #if !os(Linux)
-
 #warning("This module will only run on Linux")
+#endif
+
+// musl comes without the kernel's headers.
+#if !os(Linux) || canImport(Musl)
 
 public var AF_NETLINK: CInt { 16 }
 public extension SocketAddressFamily {
