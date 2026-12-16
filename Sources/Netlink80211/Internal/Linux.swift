@@ -5,7 +5,8 @@
 //  Created by Alsey Coleman Miller on 4/22/22.
 //
 
-#if !os(Linux)
+// musl comes without the kernel's headers.
+#if !os(Linux) || canImport(Musl)
 
 public var NL80211_GENL_NAME: String { "nl80211" }
 
