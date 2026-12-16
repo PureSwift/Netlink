@@ -75,5 +75,5 @@ public extension NetlinkMessageFlag {
     static var atomic: NetlinkMessageFlag { NetlinkMessageFlag(rawValue: UInt16(NLM_F_ATOMIC)) }
     
     /// This is `NLM_F_ROOT` or'ed with `NLM_F_MATCH`.
-    static var dump: NetlinkMessageFlag { [root, atomic] }
+    static var dump: NetlinkMessageFlag { [root, match] }
 }

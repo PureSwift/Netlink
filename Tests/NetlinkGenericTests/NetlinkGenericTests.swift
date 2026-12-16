@@ -19,6 +19,34 @@ import CNetlink
 
 final class NetlinkGenericTests: XCTestCase {
     
+    #if os(Linux)
+    /// Asks the kernel for all of its generic families.
+    /// Without both bits of `dump` it takes this for a request for a single family, and refuses it for not naming one.
+    func testDumpGenericFamilies() async throws {
+        
+        let socket: NetlinkSocket
+        do { socket = try await NetlinkSocket(.generic) }
+        catch { throw XCTSkip("Could not open a netlink socket: \(error)") }
+        
+        let request = NetlinkGenericMessage(
+            type: NetlinkMessageType(rawValue: UInt16(GENL_ID_CTRL)),
+            flags: [.request, .dump],
+            sequence: 1,
+            process: 0, // kernel
+            command: .getFamily,
+            version: 1,
+            payload: Data()
+        )
+        try await socket.send(request.data)
+        let families = try await socket.recieve(NetlinkGenericMessage.self)
+        
+        XCTAssertGreaterThan(families.count, 1)
+        XCTAssertEqual(families.first?.type.rawValue, UInt16(GENL_ID_CTRL))
+        XCTAssertEqual(families.first?.flags.contains(.mulitpart), true)
+        XCTAssertEqual(families.first?.sequence, 1)
+    }
+    #endif
+    
     func testResolveGenericFamilyCommand() {
         
         /**
