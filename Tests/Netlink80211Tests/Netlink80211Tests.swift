@@ -48,6 +48,7 @@ final class Netlink80211Tests: XCTestCase {
             XCTAssertEqual(message.command.rawValue, NetlinkGenericCommand.NL80211.getScan.rawValue)
             XCTAssertEqual(message.version.rawValue, 0)
             XCTAssertEqual(message.flags, 773)
+            XCTAssertEqual(message.flags, [.dump, .acknowledgment, .request])
             XCTAssertEqual(attributes.count, 1)
             
             do {
@@ -96,7 +97,7 @@ final class Netlink80211Tests: XCTestCase {
             XCTAssertEqual(message.type.rawValue, 28) // NetlinkGenericFamilyIdentifier(rawValue: 28)
             XCTAssertEqual(message.command.rawValue, NetlinkGenericCommand.NL80211.getScan.rawValue)
             XCTAssertEqual(message.version.rawValue, 0)
-            XCTAssertEqual(message.flags, [.dump, .request])
+            XCTAssertEqual(message.flags, [.root, .atomic, .request]) // not a dump, so it isn't supported
             XCTAssertEqual(message.sequence, 0)
             
             do {
@@ -135,7 +136,7 @@ final class Netlink80211Tests: XCTestCase {
             XCTAssertEqual(attributes[0].type.rawValue, NetlinkAttributeType.NL80211.interfaceIndex.rawValue)
             
             // libnl message
-            XCTAssertEqual(NetlinkGenericMessage(data: Data([28, 0, 0, 0, 28, 0, 5, 5, 96, 138, 91, 91, 237, 32, 0, 92, 32, 0, 0, 0, 8, 0, 3, 0, 3, 0, 0, 0]))?.flags, [.dump, .acknowledgment, .request])
+            XCTAssertEqual(NetlinkGenericMessage(data: Data([28, 0, 0, 0, 28, 0, 5, 5, 96, 138, 91, 91, 237, 32, 0, 92, 32, 0, 0, 0, 8, 0, 3, 0, 3, 0, 0, 0]))?.flags, [.root, .atomic, .acknowledgment, .request])
         }
     }
     
