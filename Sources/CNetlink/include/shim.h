@@ -8,6 +8,7 @@
  *
  */
 
+#include <stdint.h>
 #include <sys/types.h>
 #include <ifaddrs.h>
 #include <net/if.h>
@@ -16,7 +17,8 @@
 #include <stdlib.h>
 #include <fcntl.h>
 
-#ifdef linux
+// musl comes without the kernel's headers, so Linux.swift defines what's needed there.
+#if defined(linux) && (defined(__GLIBC__) || defined(__ANDROID__))
 
 #include <linux/types.h>        /* for __u* and __s* typedefs */
 #include <linux/socket.h>        /* for "struct sockaddr" et al    */
