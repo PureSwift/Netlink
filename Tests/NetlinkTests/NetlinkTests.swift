@@ -17,6 +17,13 @@ import CNetlink
 
 final class NetlinkTests: XCTestCase {
     
+    func testDumpFlag() {
+        
+        XCTAssertEqual(NetlinkMessageFlag.dump.rawValue, 0x300)
+        XCTAssertEqual(NetlinkMessageFlag.dump, [.root, .match])
+        XCTAssertFalse(NetlinkMessageFlag.dump.contains(.atomic))
+    }
+    
     func testErrorMessage() {
         
         do {
